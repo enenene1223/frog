@@ -1,0 +1,28 @@
+# Local Vivado project and generated output
+/build/
+.Xil/
+*.cache/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+
+# Vivado logs, waveforms, and temporary files
+*.jou
+*.log
+*.wdb
+*.str
+*.lck
+*.backup.jou
+*.backup.log
+
+# Local editor and operating-system files
+.vs/
+.idea/
+*.swp
+*.swo
+~$*
+Thumbs.db
+Desktop.ini
+.DS_Store
