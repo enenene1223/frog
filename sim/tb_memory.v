@@ -1,11 +1,18 @@
 `timescale 1ns/1ps
 module tb_memory;
+    reg test_done = 1'b0;
     reg clk=0,reset=1,valid=0,write_access=0;
     reg [31:0] address=0,wdata=0;
     wire [31:0] rdata;
     wire ready,gpio_read,gpio_write;
     integer checks=0;
-    always #5 clk=~clk;
+    initial begin
+        clk = 1'b0;
+        while (!test_done) begin
+            #5;
+            if (!test_done) clk = ~clk;
+        end
+    end
     memory #(.ROM_FILE("cpu_test.mem")) dut(
         .clk(clk),.reset(reset),.mem_valid(valid),.mem_write(write_access),
         .mem_addr(address),.mem_wdata(wdata),.mem_rdata(rdata),.mem_ready(ready),
@@ -43,7 +50,9 @@ module tb_memory;
         @(negedge clk);reset=1;#1;
         if(ready || gpio_write || gpio_read) $fatal(1,"Reset must gate MMIO");
         $display("PASS: memory %0d reads, RAM writes, ROM protection, MMIO and reset",checks);
+        test_done = 1'b1;
+        disable watchdog;
         $finish;
     end
-    initial begin #10000; $fatal(1,"MEM timeout"); end
+    initial begin : watchdog #10000; $fatal(1,"MEM timeout"); end
 endmodule

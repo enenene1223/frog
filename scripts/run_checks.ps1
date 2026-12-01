@@ -26,10 +26,10 @@ try {
     foreach ($top in $tops) {
         & "$bin/xelab.bat" "work.$top" -s $top
         if ($LASTEXITCODE -ne 0) { throw "Elaboration failed for $top" }
-        & "$bin/xsim.bat" $top -runall -log "$top.log"
+        & "$bin/xsim.bat" $top -tclbatch "$PSScriptRoot/resume_after_pass.tcl" -log "$top.log"
         if ($LASTEXITCODE -ne 0) { throw "Simulation failed for $top" }
         $log = Get-Content -LiteralPath "$top.log" -Raw
-        if ($log -match "FAIL:" -or $log -notmatch "PASS:") {
+        if ($log -match "FAIL:" -or $log -notmatch "PASS:" -or $log -notmatch "RESUME_AFTER_PASS_OK") {
             throw "Test did not pass: $top"
         }
     }

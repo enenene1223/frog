@@ -1,11 +1,18 @@
 `timescale 1ns/1ps
 module tb_seg_driver;
+    reg test_done = 1'b0;
     reg clk=0, reset=1, win_flag=0;
     wire [7:0] segments;
     wire [3:0] digit_en;
     reg [3:0] seen=0;
     integer i,checks=0;
-    always #5 clk=~clk;
+    initial begin
+        clk = 1'b0;
+        while (!test_done) begin
+            #5;
+            if (!test_done) clk = ~clk;
+        end
+    end
     seg_driver #(.SCAN_CYCLES(3)) dut(
         .clk(clk),.reset(reset),.win_flag(win_flag),.segments(segments),.digit_en(digit_en)
     );
@@ -33,7 +40,9 @@ module tb_seg_driver;
         @(negedge clk); win_flag=0; #1;
         if(segments !== 0 || digit_en !== 0) $fatal(1,"Win clear failed");
         $display("PASS: seg_driver %0d scan checks and blanking",checks);
+        test_done = 1'b1;
+        disable watchdog;
         $finish;
     end
-    initial begin #10000; $fatal(1,"SEG timeout"); end
+    initial begin : watchdog #10000; $fatal(1,"SEG timeout"); end
 endmodule

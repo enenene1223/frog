@@ -1,6 +1,7 @@
 `timescale 1ns / 1ps
 
 module tb_gpio;
+    reg test_done = 1'b0;
 
     reg         clk;
     reg         reset;
@@ -33,8 +34,13 @@ module tb_gpio;
     );
 
     // A 10 ns clock period. Test inputs change on falling edges.
-    initial clk = 1'b0;
-    always #5 clk = ~clk;
+    initial begin
+        clk = 1'b0;
+        while (!test_done) begin
+            #5;
+            if (!test_done) clk = ~clk;
+        end
+    end
 
     task check_outputs;
         input [13:0] expected_led;
@@ -205,6 +211,8 @@ module tb_gpio;
 
         if (errors == 0) begin
             $display("PASS: all %0d GPIO checks passed.", checks);
+            test_done = 1'b1;
+            disable watchdog;
             $finish;
         end else begin
             $fatal(1, "FAIL: %0d of %0d GPIO checks failed.", errors, checks);
@@ -212,7 +220,7 @@ module tb_gpio;
     end
 
     // Bound the test so a missing clock or blocked task cannot run forever.
-    initial begin
+    initial begin : watchdog
         #100000;
         $fatal(1, "FAIL: test timed out.");
     end

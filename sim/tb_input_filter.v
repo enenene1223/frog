@@ -1,5 +1,6 @@
 `timescale 1ns/1ps
 module tb_input_filter;
+    reg test_done = 1'b0;
     reg clk=0, reset=1;
     reg [6:0] sw_raw=7'b1010101;
     reg center_raw=0;
@@ -9,7 +10,13 @@ module tb_input_filter;
     wire active_low_pressed, low_ready;
     reg low_raw=1;
     integer checks=0;
-    always #5 clk=~clk;
+    initial begin
+        clk = 1'b0;
+        while (!test_done) begin
+            #5;
+            if (!test_done) clk = ~clk;
+        end
+    end
     input_filter #(.DEBOUNCE_CYCLES(4)) dut(
         .clk(clk),.reset(reset),.sw_raw(sw_raw),.center_raw(center_raw),
         .sw_stable(sw_stable),.center_pressed(center_pressed),.inputs_ready(ready)
@@ -70,7 +77,9 @@ module tb_input_filter;
         expect_inputs(0,0);
         if(ready !== 0) $fatal(1,"Reset did not clear ready");
         $display("PASS: input_filter %0d state checks, startup, exact latency and both polarities",checks);
+        test_done = 1'b1;
+        disable watchdog;
         $finish;
     end
-    initial begin #10000; $fatal(1,"FILTER timeout"); end
+    initial begin : watchdog #10000; $fatal(1,"FILTER timeout"); end
 endmodule

@@ -1,5 +1,6 @@
 `timescale 1ns/1ps
 module tb_soc;
+    reg test_done = 1'b0;
     reg clk=0,reset=1,center_raw=0;
     reg [6:0] sw_raw=7'b1010101;
     wire [6:0] leds;
@@ -13,7 +14,13 @@ module tb_soc;
     integer moves[0:14];
     reg [13:0] expected[0:14];
     reg [3:0] seen_digits=0;
-    always #5 clk=~clk;
+    initial begin
+        clk = 1'b0;
+        while (!test_done) begin
+            #5;
+            if (!test_done) clk = ~clk;
+        end
+    end
     soc_top #(
         .ROM_FILE("frog.mem"),.DEBOUNCE_CYCLES(4),
         .PWM_PERIOD(8),.DIM_CYCLES(2),.SCAN_CYCLES(3)
@@ -150,7 +157,9 @@ module tb_soc;
         expect_board(14'h2A15,0);
         solve_game();
         $display("PASS: real CPU executed frog.mem; %0d board checks, two complete games, input edges, restart and succ scanning",checks);
+        test_done = 1'b1;
+        disable watchdog;
         $finish;
     end
-    initial begin #1000000;$fatal(1,"SOC timeout pc=%h instr=%h",pc,instr); end
+    initial begin : watchdog #1000000;$fatal(1,"SOC timeout pc=%h instr=%h",pc,instr); end
 endmodule

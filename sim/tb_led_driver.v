@@ -1,6 +1,7 @@
 `timescale 1ns / 1ps
 
 module tb_led_driver;
+    reg test_done = 1'b0;
 
     localparam integer PWM_PERIOD = 8;
     localparam integer DIM_CYCLES = 2;
@@ -27,8 +28,13 @@ module tb_led_driver;
         .led_out   (led_out)
     );
 
-    initial clk = 1'b0;
-    always #5 clk = ~clk;
+    initial begin
+        clk = 1'b0;
+        while (!test_done) begin
+            #5;
+            if (!test_done) clk = ~clk;
+        end
+    end
 
     task check_blank;
         begin
@@ -126,13 +132,15 @@ module tb_led_driver;
 
         if (errors == 0) begin
             $display("PASS: all %0d LED driver checks passed.", checks);
+            test_done = 1'b1;
+            disable watchdog;
             $finish;
         end else begin
             $fatal(1, "FAIL: %0d of %0d LED checks failed.", errors, checks);
         end
     end
 
-    initial begin
+    initial begin : watchdog
         #100000;
         $fatal(1, "FAIL: LED driver test timed out.");
     end
