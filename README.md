@@ -1,36 +1,43 @@
 # 青蛙过河处理器课程设计
 
-在 FPGA 上实现 Weihai MIPS 子集处理器，由处理器执行汇编程序完成七格青蛙过河游戏。
+在 FPGA 上实现 32 位 MIPS 子集多周期 CPU，执行汇编程序完成七格青蛙过河。已整合成员 A 的控制器和数据通路，以及成员 B 的游戏和交互外设。
 
-| 目录 | 内容 |
+## 开始使用
+
+1. [整合说明](docs/整合说明.md)：合并修正、文件归属、分支同步。
+2. [中检演示说明](docs/中检演示说明.md)：工程打开、仿真、综合结果。
+3. [开发须知](docs/开发须知.md)：两人分工和接口约定。
+
+| 目录 | 用途 |
 | --- | --- |
-| `rtl/` | CPU、存储器、外设及整机连接的 Verilog 源码 |
-| `sim/` | 模块测试与整机仿真的测试平台 |
-| `software/` | 游戏汇编及机器码初始化文件 |
-| `constraints/` | 开发板管脚和时钟约束 |
-| `scripts/` | 工程创建与仿真脚本 |
-| `build/` | 本机 Vivado 工程及生成结果，由开发者按需创建 |
+| rtl/ | 唯一正式硬件源码，修改源码在这里 |
+| sim/ | 正式测试平台，整机入口 tb_soc.v |
+| sim/support/ | 原有 GPIO 占位模型，仅保留参考 |
+| software/ | 汇编 .asm、生成的机器码 .mem 和编码清单 .lst |
+| constraints/ | 实际板卡的管脚与时钟约束，待确认板型 |
+| scripts/ | 统一工程创建、汇编、回归与综合入口 |
+| docs/ | 开发约定和操作说明 |
+| reference/ | 课程参考 CPU、A 原交付说明，不加入正式工程 |
+| build/ | 本机 Vivado 工程和生成结果，Git 忽略 |
 
-## 开始开发
+## 完整工程入口
 
-双方使用一致的 Vivado 版本及目标器件设置。创建工程时，将工程保存在 `build/`，引用仓库中的源码、测试平台、约束和初始化文件。
+整合后首次先关闭 Vivado 当前工程，在 Tcl Console 执行：
 
-把 Verilog 设计文件加入 Design Sources，测试平台加入 Simulation Sources，板卡约束加入 Constraints。初始化文件的加载路径与工程或仿真脚本保持一致。
+    source D:/Develop_software/XilinxProjects/frog/scripts/create_project.tcl
 
-开发中的源文件在仓库目录内维护。需要复现工程时，将工程创建脚本与依赖的源文件一同提交。
+换电脑替换仓库路径。脚本更新 build/midcheck_gui/frog_midcheck.xpr，加入新的 CPU 模块与测试。以后可直接打开此 xpr。设计顶层 soc_top，仿真顶层 tb_soc。
 
-## 两人协作
+build/frog 等早期实验工程保留在本机。完整游戏统一使用上述入口，无需逐个手工 Add Sources，也不要修改 build 内部副本或上传 build。
 
-成员 A 负责 CPU 内核、存储器、地址译码和整机连接。成员 B 负责游戏汇编、输入处理、LED 和数码管外设。双方共同确认接口并完成整机仿真与上板调试。
+## 一键验证
 
-开工前同步代码。修改端口、指令需求、地址或数据编码时先与同伴确认。提交时说明完成的功能及已通过的测试。
+在仓库根目录 PowerShell 执行：
 
-本仓库跟踪源码、约束、初始化文件和工程脚本。Vivado 的生成目录、日志和波形由 `.gitignore` 处理。
+    powershell -ExecutionPolicy Bypass -File scripts/run_checks.ps1 -VivadoBin D:/Develop_software/Xilinx/Vivado/2023.2/bin
 
-## 中检入口
+修改 Vivado 路径以匹配本机安装。运行八组测试，包含两人的指令测试、输入与显示、真实 CPU 完整通关。修改汇编后可添加 -Python <python.exe路径>，统一重建四个程序镜像。
 
-当前已提供真实 CPU 执行游戏机器码的整机仿真。运行与讲解步骤见 [中检演示说明](中检演示说明.md)。
+成员 A 使用 dev_A，成员 B 使用 dev_B。git pull 默认同步当前分支上游；接收对方分支需要单独合并，参见整合说明。
 
-在关闭其他 Vivado 工程后，执行 scripts/create_project.tcl 可生成 build/midcheck_gui/frog_midcheck.xpr。该工程的仿真顶层为 tb_soc，包含完整通关、非法输入和重开测试。
-
-开发约定的分支名按实际仓库统一为 dev_A、dev_B。当前改动在 dev_B 上整理。实际板型确定后继续补齐物理管脚及显示电平适配。
+当前为逻辑仿真和综合版本，上板仍需确认器件、物理管脚、时钟和显示极性。

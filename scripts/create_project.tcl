@@ -17,7 +17,7 @@ foreach source [glob [file join $root rtl *.v]] {
 }
 set game_image [file join $root software frog.mem]
 if {[llength [get_files -quiet $game_image]] == 0} { add_files -norecurse $game_image }
-foreach source [concat [glob [file join $root sim *.v]] [list [file join $root software cpu_test.mem]]] {
+foreach source [concat [glob [file join $root sim *.v]] [glob [file join $root software *.mem]]] {
     if {[llength [get_files -quiet $source]] == 0} {
         add_files -fileset sim_1 -norecurse $source
     }
@@ -32,7 +32,9 @@ update_compile_order -fileset sim_1
 set simulation_dir [file join $project_dir frog_midcheck.sim sim_1 behav xsim]
 file mkdir $simulation_dir
 file copy -force $game_image [file join $simulation_dir frog.mem]
-file copy -force [file join $root software cpu_test.mem] [file join $simulation_dir cpu_test.mem]
+foreach image [glob [file join $root software *.mem]] {
+    file copy -force $image [file join $simulation_dir [file tail $image]]
+}
 puts "Project ready: $project_file"
 puts "Simulation top is tb_soc. Run Behavioral Simulation to demonstrate the game."
 if {[info exists argv] && [llength $argv] > 0 && [lindex $argv 0] in {simulate waves}} {

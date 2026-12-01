@@ -47,7 +47,8 @@ def encode(text, pc, labels):
         return MEMORY_OPS[op] << 26 | rs << 21 | rt << 16 | (immediate & 65535)
     if op in ("beq", "bne"):
         rs, rt = map(register, args[:2])
-        displacement = (labels[args[2]] - (pc+4)) // 4
+        displacement = ((labels[args[2]] - (pc+4)) // 4
+                        if args[2] in labels else int(args[2], 0))
         if not -32768 <= displacement <= 32767:
             raise ValueError("Branch out of range")
         return (4 if op == "beq" else 5) << 26 | rs << 21 | rt << 16 | (displacement & 65535)

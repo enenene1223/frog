@@ -16,7 +16,7 @@ module soc_top #(
     output wire [13:0] debug_led_codes,
     output wire debug_win, debug_inputs_ready, debug_fault,
     output wire [31:0] debug_pc, debug_instr,
-    output wire [1:0] debug_state
+    output wire [3:0] debug_state
 );
     wire [6:0] switches;
     wire center;

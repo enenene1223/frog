@@ -4,7 +4,7 @@ module tb_cpu;
     reg clk=0, reset=1;
     wire valid,write_access,fault;
     wire [31:0] address,wdata,pc,instr;
-    wire [1:0] state;
+    wire [3:0] state;
     reg [31:0] rdata;
     reg [31:0] rom[0:1023];
     reg [31:0] ram[0:1023];

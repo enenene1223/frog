@@ -9,7 +9,7 @@ module tb_soc;
     wire [13:0] codes;
     wire win,ready,fault;
     wire [31:0] pc,instr;
-    wire [1:0] cpu_state;
+    wire [3:0] cpu_state;
     integer checks=0,i,index;
     integer moves[0:14];
     reg [13:0] expected[0:14];
