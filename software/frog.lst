@@ -1,0 +1,95 @@
+00000000  34101000  ori $s0, $zero, 0x1000
+00000004  3411FFFC  ori $s1, $zero, 0xFFFC
+00000008  3412FFF4  ori $s2, $zero, 0xFFF4
+0000000C  3413FF00  ori $s3, $zero, 0xFF00
+00000010  3414FF08  ori $s4, $zero, 0xFF08
+00000014  20080001  addi $t0, $zero, 1
+00000018  AE080000  sw $t0, 0($s0)
+0000001C  AE080004  sw $t0, 4($s0)
+00000020  AE080008  sw $t0, 8($s0)
+00000024  AE00000C  sw $zero, 12($s0)
+00000028  20080002  addi $t0, $zero, 2
+0000002C  AE080010  sw $t0, 16($s0)
+00000030  AE080014  sw $t0, 20($s0)
+00000034  AE080018  sw $t0, 24($s0)
+00000038  34082A15  ori $t0, $zero, 0x2A15
+0000003C  AE680000  sw $t0, 0($s3)
+00000040  AE800000  sw $zero, 0($s4)
+00000044  20160000  addi $s6, $zero, 0
+00000048  92480000  lbu $t0, 0($s2)
+0000004C  1500FFFE  bne $t0, $zero, wait_release
+00000050  92350000  lbu $s5, 0($s1)
+00000054  92480000  lbu $t0, 0($s2)
+00000058  1500FFEE  bne $t0, $zero, restart
+0000005C  16C0FFFD  bne $s6, $zero, poll
+00000060  92290000  lbu $t1, 0($s1)
+00000064  01355026  xor $t2, $t1, $s5
+00000068  0120A820  add $s5, $t1, $zero
+0000006C  1140FFF9  beq $t2, $zero, poll
+00000070  214BFFFF  addi $t3, $t2, -1
+00000074  014B5824  and $t3, $t2, $t3
+00000078  1560FFF6  bne $t3, $zero, poll
+0000007C  20080000  addi $t0, $zero, 0
+00000080  314B0001  andi $t3, $t2, 1
+00000084  15600003  bne $t3, $zero, found_cell
+00000088  000A5042  srl $t2, $t2, 1
+0000008C  21080001  addi $t0, $t0, 1
+00000090  08000020  j find_cell
+00000094  00086080  sll $t4, $t0, 2
+00000098  020C6020  add $t4, $s0, $t4
+0000009C  8D8B0000  lw $t3, 0($t4)
+000000A0  1160FFEC  beq $t3, $zero, poll
+000000A4  200D0001  addi $t5, $zero, 1
+000000A8  116D0001  beq $t3, $t5, direction_ready
+000000AC  200DFFFF  addi $t5, $zero, -1
+000000B0  010D7020  add $t6, $t0, $t5
+000000B4  01C0202A  slt $a0, $t6, $zero
+000000B8  1480FFE6  bne $a0, $zero, poll
+000000BC  20190007  addi $t9, $zero, 7
+000000C0  01D9202A  slt $a0, $t6, $t9
+000000C4  1080FFE3  beq $a0, $zero, poll
+000000C8  000E7880  sll $t7, $t6, 2
+000000CC  020F7820  add $t7, $s0, $t7
+000000D0  8DF80000  lw $t8, 0($t7)
+000000D4  13000009  beq $t8, $zero, move
+000000D8  01CD7020  add $t6, $t6, $t5
+000000DC  01C0202A  slt $a0, $t6, $zero
+000000E0  1480FFDC  bne $a0, $zero, poll
+000000E4  01D9202A  slt $a0, $t6, $t9
+000000E8  1080FFDA  beq $a0, $zero, poll
+000000EC  000E7880  sll $t7, $t6, 2
+000000F0  020F7820  add $t7, $s0, $t7
+000000F4  8DF80000  lw $t8, 0($t7)
+000000F8  1700FFD6  bne $t8, $zero, poll
+000000FC  AD800000  sw $zero, 0($t4)
+00000100  ADEB0000  sw $t3, 0($t7)
+00000104  20080006  addi $t0, $zero, 6
+00000108  20090000  addi $t1, $zero, 0
+0000010C  00085080  sll $t2, $t0, 2
+00000110  020A5020  add $t2, $s0, $t2
+00000114  8D4B0000  lw $t3, 0($t2)
+00000118  00094880  sll $t1, $t1, 2
+0000011C  012B4825  or $t1, $t1, $t3
+00000120  2108FFFF  addi $t0, $t0, -1
+00000124  0100502A  slt $t2, $t0, $zero
+00000128  1140FFF8  beq $t2, $zero, pack_led
+0000012C  AE690000  sw $t1, 0($s3)
+00000130  20090002  addi $t1, $zero, 2
+00000134  8E080000  lw $t0, 0($s0)
+00000138  1509FFC6  bne $t0, $t1, poll
+0000013C  8E080004  lw $t0, 4($s0)
+00000140  1509FFC4  bne $t0, $t1, poll
+00000144  8E080008  lw $t0, 8($s0)
+00000148  1509FFC2  bne $t0, $t1, poll
+0000014C  8E08000C  lw $t0, 12($s0)
+00000150  1500FFC0  bne $t0, $zero, poll
+00000154  20090001  addi $t1, $zero, 1
+00000158  8E080010  lw $t0, 16($s0)
+0000015C  1509FFBD  bne $t0, $t1, poll
+00000160  8E080014  lw $t0, 20($s0)
+00000164  1509FFBB  bne $t0, $t1, poll
+00000168  8E080018  lw $t0, 24($s0)
+0000016C  1509FFB9  bne $t0, $t1, poll
+00000170  20160001  addi $s6, $zero, 1
+00000174  AE960000  sw $s6, 0($s4)
+00000178  08000015  j poll
