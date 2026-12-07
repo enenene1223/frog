@@ -1,0 +1,38 @@
+{
+  "source_files": {
+    "rtl/alu.v": "1a891489f27516e01d801b43a25f7a4d550232fe8b54780732499c32e913054e",
+    "rtl/alucontrol.v": "a2b6967b0c4bc2ee4acf1e464c034901dd80a1436447a8dddc48213470b7e3ae",
+    "rtl/controller.v": "f887670fe55847b215a17234b8d77283c780134dc0bf9519e1f0d6ab8c3c004a",
+    "rtl/cpu.v": "ddbbca0faf4cd1290147cf0d479c6e43a07c4e0a20d67bad0fbee856591b8e0e",
+    "rtl/datapath.v": "ffa49c29e53affaa15f9adf17de12c4e9f24849c9afa05a28c07f3942eef0c5c",
+    "rtl/flop.v": "67815040f7076e822e572329bb9eb1236234e693e3b332835c7cdd55d3b80368",
+    "rtl/gpio.v": "c39fae0db70067f135ea855a2322b1f59225b6732bdec8e4ace5e634f1ce4cae",
+    "rtl/input_filter.v": "910014f17b7cbe06b2432c9f5ed2611197fe64936d4ba8e1ecfeb3f42576ab15",
+    "rtl/led_driver.v": "a11b3cf304c189258c819d0e1593165c8e5c72ec68f5ba194a3b196de0f0a6ef",
+    "rtl/memory.v": "acf4ddb20c78e6d423dd521758b4a8b44b0830c526e9c80d2f7a0a10f3ac52b7",
+    "rtl/regfile.v": "05aa01a2cbf2f5cac1afdafb509b937b190c0eae040c61577a4e991f6d5fee27",
+    "rtl/seg_driver.v": "40ec844b75eeb59f7b04aefc7b7eb174a8d4b41253e02db08a3277f68d481603",
+    "rtl/soc_top.v": "a26199416aa2d46a72fe42f699ed5f2742cfaa262f730aee8669c0c87e5f9db5",
+    "sim/tb_cpu.v": "787c9676b9314b7fc9b72f23689e5527097b78f8c9b730cb54c5d7a6175d82a3",
+    "software/cpu_test.mem": "5aaac3956627425b5f9efe1c2fb80fa859bee904fc3169200a94f04102799045"
+  },
+  "screenshots": {
+    "wave-01-ori.png": "4799f132a06e245d9bc15d2174af88addd3843639c6586b3b5d2584310818a66",
+    "wave-02-addi.png": "e8a5dca264e480a2e492c12da9a6022c87fc6beb12c8fec38049654da6eee644",
+    "wave-03-add.png": "8477a05dda0450dfc4ef9d860af256ac25dccc4a50f2264c15ed35ef967791d1",
+    "wave-04-and.png": "2caec8b8cfd96b7cbc33ce6b1aa49dfea1580c866044d1651a74242802375f08",
+    "wave-05-or.png": "9dae994a6d28f1543ee804ad685eb35323a9536c382288b071b345b58ac00117",
+    "wave-06-xor.png": "353e35c10ebc815c591eafba5426367fa541b22371cece678ac4354dffff2853",
+    "wave-07-andi.png": "4a495b9e2f81aac8925b89566efbb71d0e0b9f0ca5b727f5af9a8e9489c929b6",
+    "wave-08-sll.png": "02c96fe58707089201a1cbea68b7065aefc181d77920753414fcdcaf837b7585",
+    "wave-09-srl.png": "8223c65dd1c785db5278dc4c8001d18580f1784a099319013ce754f8904a4ec7",
+    "wave-10-slt.png": "ca52584bc8d867daf5b46512208bf1cf047a73c12c64dc2c8c3abbfa2bc0d7cb",
+    "wave-11-bne.png": "c51415aa6e42085d1361eb62331b4ba36af1011525ebd15928aeb1bc16b869c3",
+    "wave-12-beq.png": "25c6101a72837f5566d0fc7ed9c7954d5351d723034ec7d129457ccdfbf3f664",
+    "wave-13-j.png": "7968075536fb788b6312d58ff4a5168a2d3be620fd2383660788c8cc975138a0",
+    "wave-14-sw.png": "18904f17d177daad254f99b93fb2b573fe1b04abc84eb1c3d663360290137537",
+    "wave-15-lw.png": "909487b13687e214ca4ddfaed0eb47e86b72231c697cc9dd6ef951e4cec291f6",
+    "wave-16-lbu.png": "85dccf3ab4c4c6e0d0048499f15b79ec8267ff88f7ff49106f38c870614bc372"
+  },
+  "origin": "Vivado 2023.2 GUI, tb_cpu, 2026-12-06; full captures retained in native/full. PNGs are crops of the waveform panel, signal pixels unchanged."
+}

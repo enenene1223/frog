@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>青蛙过河中检材料</title><style>body{font:16px "Microsoft YaHei",sans-serif;max-width:1400px;margin:30px auto;padding:0 20px;color:#142f46}img{width:100%;height:auto}section{break-before:page;margin:40px 0}p{line-height:1.8}.code-note{font-size:13px}table{border-collapse:collapse}td,th{padding:8px;border:1px solid #ccc}@page{size:A4 landscape;margin:12mm}@media print{body{margin:0}section{margin:0}img{max-height:75vh;object-fit:contain}}</style><h1>青蛙过河 · 中期检查材料</h1><p>处理器：32 位 MIPS 子集，32 个通用寄存器，非流水线多周期结构。支持 16 条指令。图 1 为总数据通路，图 1-1 至 1-7 为分类通路，图 2 为控制状态转换图。后附全部指令的功能仿真波形。</p><p>仿真环境：Vivado 2023.2。波形中的 state、wa 按十六进制显示；状态图编号使用十进制。游戏程序见 software/frog.asm、frog.mem、frog.lst；指令测试程序见 software/cpu_test.asm、cpu_test.mem、cpu_test.lst。</p>
+<section><h2>图 1  多周期 CPU 数据通路</h2><img src="01-total-datapath.svg" alt="图 1  多周期 CPU 数据通路"></section>
+<section><h2>图 1-1  寄存器运算：add、and、or、xor、slt</h2><img src="02a-rtype.svg" alt="图 1-1  寄存器运算：add、and、or、xor、slt"></section>
+<section><h2>图 1-2  移位：sll、srl</h2><img src="02b-shift.svg" alt="图 1-2  移位：sll、srl"></section>
+<section><h2>图 1-3  立即数运算：addi、andi、ori</h2><img src="02c-immediate.svg" alt="图 1-3  立即数运算：addi、andi、ori"></section>
+<section><h2>图 1-4  读存储器：lw、lbu</h2><img src="02d-load.svg" alt="图 1-4  读存储器：lw、lbu"></section>
+<section><h2>图 1-5  写存储器：sw</h2><img src="02e-store.svg" alt="图 1-5  写存储器：sw"></section>
+<section><h2>图 1-6  条件分支：beq、bne</h2><img src="02f-branch.svg" alt="图 1-6  条件分支：beq、bne"></section>
+<section><h2>图 1-7  跳转：j</h2><img src="02g-jump.svg" alt="图 1-7  跳转：j"></section>
+<section><h2>图 2  控制状态转换图</h2><img src="03-controller-states.svg" alt="图 2  控制状态转换图"></section>
+<section><h2>ori：ori $s0, $zero, 0x1000</h2><p>R16 ← 0x00001000</p><img src="wave-01-ori.png" alt="ori 实际指令波形"></section>
+<section><h2>addi：addi $t0, $zero, -1</h2><p>R8 ← 0xFFFFFFFF</p><img src="wave-02-addi.png" alt="addi 实际指令波形"></section>
+<section><h2>add：add $t2, $t0, $t1</h2><p>R10 ← 0x00000006</p><img src="wave-03-add.png" alt="add 实际指令波形"></section>
+<section><h2>and：and $t2, $t0, $t1</h2><p>R10 ← 0x00000007</p><img src="wave-04-and.png" alt="and 实际指令波形"></section>
+<section><h2>or：or $t2, $t3, $t1</h2><p>R10 ← 0x0000FF07</p><img src="wave-05-or.png" alt="or 实际指令波形"></section>
+<section><h2>xor：xor $t2, $t2, $t4</h2><p>R10 ← 0x00000000</p><img src="wave-06-xor.png" alt="xor 实际指令波形"></section>
+<section><h2>andi：andi $t2, $t0, 0x8000</h2><p>R10 ← 0x00008000</p><img src="wave-07-andi.png" alt="andi 实际指令波形"></section>
+<section><h2>sll：sll $t2, $t1, 4</h2><p>R10 ← 0x00000070</p><img src="wave-08-sll.png" alt="sll 实际指令波形"></section>
+<section><h2>srl：srl $t2, $t0, 31</h2><p>R10 ← 0x00000001</p><img src="wave-09-srl.png" alt="srl 实际指令波形"></section>
+<section><h2>slt：slt $t2, $t5, $t6</h2><p>R10 ← 0x00000001</p><img src="wave-10-slt.png" alt="slt 实际指令波形"></section>
+<section><h2>bne：bne $t2, $zero, backward</h2><p>下一 PC = 0x00000080</p><img src="wave-11-bne.png" alt="bne 实际指令波形"></section>
+<section><h2>beq：beq $t2, $zero, forward</h2><p>下一 PC = 0x00000090</p><img src="wave-12-beq.png" alt="beq 实际指令波形"></section>
+<section><h2>j：j memory_test</h2><p>下一 PC = 0x0000009C</p><img src="wave-13-j.png" alt="j 实际指令波形"></section>
+<section><h2>sw：sw $t0, 4($s0)</h2><p>MEM[0x1004] ← 0x89ABCDEF</p><img src="wave-14-sw.png" alt="sw 实际指令波形"></section>
+<section><h2>lw：lw $t1, 4($s0)</h2><p>R9 ← 0x89ABCDEF</p><img src="wave-15-lw.png" alt="lw 实际指令波形"></section>
+<section><h2>lbu：lbu $t1, 4($s0)</h2><p>R9 ← 0x000000EF</p><img src="wave-16-lbu.png" alt="lbu 实际指令波形"></section>
+</html>
